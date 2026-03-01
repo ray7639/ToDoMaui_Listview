@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoMaui_Listview.MainPage"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+    <VerticalStackLayout Spacing="10" VerticalOptions="FillAndExpand" HorizontalOptions="Fill">
+
+        <VerticalStackLayout Padding="10" Spacing="10"
+                             BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                             Margin="0,0,0,10">
+
+            <Entry x:Name="titleEntry"
+                   Placeholder="Title"
+                   PlaceholderColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                   Keyboard="Text"
+                   ReturnType="Next"
+                   MaxLength="50"/>
+
+            <Editor x:Name="detailsEditor"
+                    Placeholder="Details"
+                    PlaceholderColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                    MaxLength="240"
+                    Keyboard="Text"
+                    HeightRequest="100"/>
+
+            <Button x:Name="addBtn"
+                    IsVisible="True"
+                    Text="Add"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                    BackgroundColor="{AppThemeBinding Light=LightBlue, Dark=#4A90E2}"
+                    Clicked="AddToDoItem"/>
+
+            <Button x:Name="editBtn"
+                    IsVisible="False"
+                    Text="Edit"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                    BackgroundColor="{AppThemeBinding Light=LightGray, Dark=#3A3A3A}"
+                    Clicked="EditToDoItem"/>
+
+            <Button x:Name="cancelBtn"
+                    IsVisible="False"
+                    Text="Cancel Edit"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                    BackgroundColor="{AppThemeBinding Light=LightCoral, Dark=#8B0000}"
+                    Clicked="CancelEdit"/>
+        </VerticalStackLayout>
+
+        <ListView x:Name="todoLV"
+                  HorizontalOptions="Fill"
+                  VerticalOptions="FillAndExpand"
+                  HasUnevenRows="True"
+                  SeparatorVisibility="Default"
+                  BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+                  ItemSelected="TodoLV_OnItemSelected"
+                  ItemTapped="todoLV_ItemTapped">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid VerticalOptions="FillAndExpand"
+                              RowSpacing="5"
+                              HorizontalOptions="FillAndExpand"
+                              Margin="10,5">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="8*" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Row="0"
+                                   Grid.Column="0"
+                                   LineBreakMode="TailTruncation"
+                                   FontSize="16"
+                                   Text="{Binding title}"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Start"/>
+
+                            <Label Grid.Row="1"
+                                   Grid.Column="0"
+                                   LineBreakMode="TailTruncation"
+                                   FontSize="14"
+                                   Text="{Binding detail}"
+                                   TextColor="{AppThemeBinding Light=#444444, Dark=LightGray}"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Start"/>
+
+                            <Button Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Grid.Column="1"
+                                Text="Delete"
+                                FontSize="15"
+                                BackgroundColor="Red"
+                                TextColor="White"
+                                ClassId="{Binding id}"
+                                Clicked="DeleteToDoItem"/>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </VerticalStackLayout>
+</ContentPage>
